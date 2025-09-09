@@ -21,9 +21,11 @@ app.get('/', async (req, res) => {
 });
 
 import articleRouter from './routers/articles.js';
+import authorRouter from './routers/authors.js';
 app.use('/', articleRouter);
+app.use('/', authorRouter);
 
-
-app.listen(3000, () => {
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });

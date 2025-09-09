@@ -12,6 +12,10 @@ class Article extends BaseSQLModel {
     findArticleBySlug(slug) {
         return this.findOneByField('slug', slug) ;
     }
+
+    getAuthorById(authorId) {
+        return this.findOneByField('id', authorId);
+    }
 }
 
 export default Article;
