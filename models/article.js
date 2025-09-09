@@ -5,9 +5,13 @@ class Article extends BaseSQLModel {
     super('article');
   }
 
-findAllArticles() {
-    return  this.findAll();
-  }
+    findAllArticles() {
+        return this.findAll();
+    }
+
+    findArticleBySlug(slug) {
+        return this.findOneByField('slug', slug) ;
+    }
 }
 
 export default Article;

@@ -28,6 +28,12 @@ class BaseSQLModel {
     return results[0];
   }
 
+  async findOneByField(field, value) {
+    const query = `SELECT * FROM ${this.tableName} WHERE ${field} = ? LIMIT 1`;
+    const results = await this.executeQuery(query, [value]);
+    return results[0];
+  }
+
   async create(data) {
     const query = `INSERT INTO ${this.tableName} SET ?`;
     const result = await this.executeQuery(query, data);

@@ -1,9 +1,10 @@
 import express from 'express';
+import dotenv from 'dotenv';
 import pool from './utils/db.js';
 
-const app = express();
-const PORT = 3000;
+dotenv.config();
 
+const app = express();
 app.use(express.json());
 
 
@@ -23,6 +24,6 @@ import articleRouter from './routers/articles.js';
 app.use('/', articleRouter);
 
 
-app.listen(PORT, () => {
+app.listen(3000, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
