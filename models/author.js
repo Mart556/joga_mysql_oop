@@ -13,6 +13,7 @@ class Author extends BaseSQLModel {
         console.log('getAllAuthors2 called');
         return this.findAll();
     }
+    
 }
 
 export default Author;

@@ -1,12 +1,27 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import pool from './utils/db.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+import cors from 'cors';
 
 dotenv.config();
 
 const app = express();
 app.use(express.json());
 
+app.use(express.urlencoded({ extended: true }));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(path.join(__dirname, 'client', 'build')));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'client', 'build', 'index.html'));
+});
+
+app.use(cors());
 
 app.get('/', async (req, res) => {
     try {
@@ -22,6 +37,7 @@ app.get('/', async (req, res) => {
 
 import articleRouter from './routers/articles.js';
 import authorRouter from './routers/authors.js';
+
 app.use('/', articleRouter);
 app.use('/', authorRouter);
 

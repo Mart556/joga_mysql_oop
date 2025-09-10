@@ -8,13 +8,17 @@ class ArticleController extends Article {
 
     }
 
-   async getAllArticles(req, res) {
-    return await this.findAllArticles();
-  }
+    async getAllArticles(req, res) {
+        return await this.findAllArticles();
+    }
 
-     getArticleBySlug(slug, req, res) {
-        
-        return  this.findArticleBySlug(slug);
+    getArticleBySlug(slug, req, res) {
+        return this.findArticleBySlug(slug);
+    }
+
+    uploadNewArticle(articleData) {
+        console.log(articleData)
+        return this.insertNewArticle(articleData);
     }
 }
 

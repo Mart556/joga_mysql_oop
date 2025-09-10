@@ -12,4 +12,14 @@ articleRouter.get('/article/:slug', async (req, res) => {
     res.json(await ArticleController.getArticleBySlug(slug, req, res));
 });
 
+articleRouter.post('/article', async (req, res) => {
+    const articleData = req.body;
+    articleData.published = new Date();
+    articleData.image = articleData.image || '';
+    articleData.author_id = 1; // Temporary author ID, replace with actual logic as needed
+
+    const newArticle = await ArticleController.uploadNewArticle(articleData);
+    res.status(201).json(newArticle);
+});
+
 export default articleRouter;

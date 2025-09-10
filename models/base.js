@@ -46,6 +46,17 @@ class BaseSQLModel {
     return result.insertId;
   }
 
+  async addNew(data) {
+    const keys = Object.keys(data);
+    const values = Object.values(data);
+    const columns = keys.join(', ');
+    const placeholders = keys.map(() => '?').join(', ');
+    const query = `INSERT INTO ${this.tableName} (${columns}) VALUES (${placeholders})`;
+    console.log(query, values);
+    const result = await this.executeQuery(query, values);
+    return result.insertId;
+  }
+
   async update(id, data) {
     const query = `UPDATE ${this.tableName} SET ? WHERE id = ?`;
     const result = await this.executeQuery(query, [data, id]);

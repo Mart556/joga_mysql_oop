@@ -13,8 +13,8 @@ class Article extends BaseSQLModel {
         return this.findOneByField('slug', slug) ;
     }
 
-    getAuthorById(authorId) {
-        return this.findOneByField('id', authorId);
+    insertNewArticle(articleData) {
+        return this.addNew(articleData);
     }
 }
 
