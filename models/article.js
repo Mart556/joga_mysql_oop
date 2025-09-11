@@ -16,6 +16,14 @@ class Article extends BaseSQLModel {
     insertNewArticle(articleData) {
         return this.addNew(articleData);
     }
+
+    updateArticleById(id, articleData) {
+        return this.update(id, articleData);
+    }
+
+    removeArticleById(id) {
+        return this.delete(id);
+    }
 }
 
 export default Article;

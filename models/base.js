@@ -58,6 +58,7 @@ class BaseSQLModel {
   }
 
   async update(id, data) {
+    data.image = data.image || '';
     const query = `UPDATE ${this.tableName} SET ? WHERE id = ?`;
     const result = await this.executeQuery(query, [data, id]);
     return result.affectedRows;

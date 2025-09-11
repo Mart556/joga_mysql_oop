@@ -17,8 +17,16 @@ class ArticleController extends Article {
     }
 
     uploadNewArticle(articleData) {
-        console.log(articleData)
         return this.insertNewArticle(articleData);
+    }
+
+    editArticleById(id, articleData) {
+        return this.updateArticleById(id, articleData);
+    }
+
+    deleteArticleById(id) {
+        console.log("Deleting article with ID:", id, Object.keys(id));
+        return this.removeArticleById(id);
     }
 }
 

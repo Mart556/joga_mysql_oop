@@ -22,4 +22,28 @@ articleRouter.post('/article', async (req, res) => {
     res.status(201).json(newArticle);
 });
 
+articleRouter.put('/article/edit/:id', async (req, res) => {
+    const { id } = req.params;
+    const articleData = req.body;
+
+    const updatedArticle = await ArticleController.editArticleById(id, articleData);
+    res.json(updatedArticle);
+});
+
+articleRouter.delete('/article/:id', async (req, res) => {
+    const { id } = req.params;
+    
+    const result = await ArticleController.deleteArticleById(id);
+    res.json({ deleted: result });
+});
+
+
+let articles = [];
+
+articleRouter.get('/get-articles', async (req, res) => {
+    articles = await ArticleController.getAllArticles(req, res);
+    
+    res.json(articles);
+});
+
 export default articleRouter;
