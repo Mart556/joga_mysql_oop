@@ -1,29 +1,29 @@
 import BaseSQLModel from "./base.js";
 
 class Article extends BaseSQLModel {
-  constructor() {
-    super('article');
-  }
+	constructor() {
+		super("article");
+	}
 
-    findAllArticles() {
-        return this.findAll();
-    }
+	findAllArticles() {
+		return this.findAll();
+	}
 
-    findArticleBySlug(slug) {
-        return this.findOneByField('slug', slug) ;
-    }
+	findArticleBySlug(slug) {
+		return this.findOneByField("slug", slug);
+	}
 
-    insertNewArticle(articleData) {
-        return this.addNew(articleData);
-    }
+	insertNewArticle(articleData) {
+		return this.addNew(articleData);
+	}
 
-    updateArticleById(id, articleData) {
-        return this.update(id, articleData);
-    }
+	updateArticleById(id, articleData) {
+		return this.update(id, articleData);
+	}
 
-    removeArticleById(id) {
-        return this.delete(id);
-    }
+	removeArticleById(id) {
+		return this.delete(id);
+	}
 }
 
 export default Article;

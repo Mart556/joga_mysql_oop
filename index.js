@@ -33,17 +33,6 @@ app.get("/", (req, res) => {
 
 app.use(cors());
 
-app.get("/", async (req, res) => {
-	try {
-		// Test MySQL connection
-		const one = await pool.query("SELECT 1");
-		res.send("MySQL connection successful ");
-	} catch (err) {
-		console.error(err);
-		res.status(500).send("MySQL connection failed");
-	}
-});
-
 import articleRouter from "./routers/articles.js";
 import authorRouter from "./routers/authors.js";
 import userRouter from "./routers/user.js";

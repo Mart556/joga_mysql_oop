@@ -1,4 +1,3 @@
-import logo from "./logo.svg";
 import "./App.css";
 
 import { useEffect, useState } from "react";
@@ -99,6 +98,11 @@ function App() {
 	};
 
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
+	const [role, setRole] = useState(null);
+
+	const isAdmin = () => {
+		return role === "admin";
+	};
 
 	return (
 		<>
@@ -111,7 +115,93 @@ function App() {
 				}}
 			>
 				<div style={{ display: "flex", gap: "2rem", flexDirection: "row" }}>
-					<h2>User Registration</h2>
+					{isAuthenticated && isAdmin() ? (
+						<div
+							style={{
+								minHeight: "100vh",
+								display: "flex",
+								alignItems: "center",
+								justifyContent: "center",
+								background: "#f5f5f5",
+							}}
+						>
+							<form
+								onSubmit={handleSubmit}
+								style={{
+									background: "#fff",
+									padding: "2rem",
+									borderRadius: "8px",
+									boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+									minWidth: "320px",
+									justifyContent: "center",
+								}}
+							>
+								<h2 style={{ textAlign: "center", marginBottom: "1rem" }}>
+									{editId ? "Edit Article" : "Upload New Article"}
+								</h2>
+								<div style={{ marginBottom: "1rem" }}>
+									<label>Name:</label>
+									<input
+										type='text'
+										name='name'
+										value={form.name}
+										onChange={handleChange}
+										required
+										style={{
+											width: "100%",
+											padding: "0.5rem",
+											marginTop: "0.25rem",
+										}}
+									/>
+								</div>
+								<div style={{ marginBottom: "1rem" }}>
+									<label>Slug:</label>
+									<input
+										type='text'
+										name='slug'
+										value={form.slug}
+										onChange={handleChange}
+										required
+										style={{
+											width: "100%",
+											padding: "0.5rem",
+											marginTop: "0.25rem",
+										}}
+									/>
+								</div>
+								<div style={{ marginBottom: "1rem" }}>
+									<label>Content:</label>
+									<textarea
+										name='body'
+										value={form.body}
+										onChange={handleChange}
+										required
+										rows={5}
+										style={{
+											width: "100%",
+											padding: "0.5rem",
+											marginTop: "0.25rem",
+										}}
+									/>
+								</div>
+								<button
+									type='submit'
+									style={{
+										width: "100%",
+										padding: "0.75rem",
+										background: "#1976d2",
+										color: "#fff",
+										border: "none",
+										borderRadius: "4px",
+										fontWeight: "bold",
+										cursor: "pointer",
+									}}
+								>
+									{editId ? "Update" : "Submit"}
+								</button>
+							</form>
+						</div>
+					) : null}
 					<form
 						onSubmit={async (e) => {
 							e.preventDefault();
@@ -181,7 +271,6 @@ function App() {
 						</button>
 					</form>
 
-					<h2>User Login</h2>
 					<form
 						onSubmit={async (e) => {
 							e.preventDefault();
@@ -197,6 +286,7 @@ function App() {
 								if (result.success) {
 									alert("Login successful!");
 									setIsAuthenticated(true);
+									setRole(result.role);
 								} else {
 									alert(result.message || "Login failed");
 								}
@@ -289,7 +379,7 @@ function App() {
 			</div>
 
 			<div style={{ padding: "2rem" }}>
-				<h2>Articles</h2>
+				<h1 style={{ textAlign: "center" }}>Articles</h1>
 				<ul style={{ listStyle: "none", padding: 0 }}>
 					{articles.map((article) => (
 						<li
@@ -302,137 +392,82 @@ function App() {
 								boxShadow: "0 1px 4px rgba(0,0,0,0.07)",
 							}}
 						>
-							<h3>{article.name}</h3>
-							<p>
-								<strong>Slug:</strong> {article.slug}
-							</p>
-							<p>{article.body}</p>
-							{article.image && (
-								<img
-									src={article.image}
-									alt={article.name}
-									style={{ maxWidth: "200px", marginTop: "0.5rem" }}
-								/>
-							)}
-							<button
+							<div
 								style={{
-									marginTop: "0.5rem",
-									padding: "0.5rem 1rem",
-									background: "#ffa726",
-									color: "#fff",
-									border: "none",
-									borderRadius: "4px",
-									cursor: "pointer",
+									fontSize: "0.8rem",
+									color: "#555",
+									marginBottom: "0.5rem",
+									display: "flex",
+									justifyContent: "space-between",
 								}}
-								onClick={() => handleEdit(article)}
 							>
-								Muuda
-							</button>
+								<h3>{article.name}</h3>
+								<p style={{ display: "flex", gap: "1rem" }}>
+									<strong>Slug:</strong> {article.slug}
+									<em>
+										Published on:{" "}
+										{new Date(article.published).toLocaleDateString()}
+									</em>
+								</p>
+							</div>
 
-							<button
-								style={{
-									marginTop: "0.5rem",
-									marginLeft: "0.5rem",
-									padding: "0.5rem 1rem",
-									background: "#e53935",
-									color: "#fff",
-									border: "none",
-									borderRadius: "4px",
-									cursor: "pointer",
-								}}
-								onClick={() => handleDelete(article.id)}
-							>
-								Kustuta
-							</button>
+							<div style={{ display: "flex", gap: "1rem" }}>
+								<div style={{ width: "50%", padding: "20px" }}>
+									{article.image && (
+										<img
+											src={article.image}
+											alt={article.name}
+											style={{
+												maxWidth: "100%",
+												marginTop: "0.5rem",
+												borderRadius: "8px",
+											}}
+										/>
+									)}
+								</div>
+
+								<div style={{ width: "50%", padding: "20px" }}>
+									<div dangerouslySetInnerHTML={{ __html: article.body }} />
+								</div>
+							</div>
+
+							{isAdmin() && (
+								<>
+									<button
+										style={{
+											marginTop: "0.5rem",
+											padding: "0.5rem 1rem",
+											background: "#ffa726",
+											color: "#fff",
+											border: "none",
+											borderRadius: "4px",
+											cursor: "pointer",
+										}}
+										onClick={() => handleEdit(article)}
+									>
+										Muuda
+									</button>
+
+									<button
+										style={{
+											marginTop: "0.5rem",
+											marginLeft: "0.5rem",
+											padding: "0.5rem 1rem",
+											background: "#e53935",
+											color: "#fff",
+											border: "none",
+											borderRadius: "4px",
+											cursor: "pointer",
+										}}
+										onClick={() => handleDelete(article.id)}
+									>
+										Kustuta
+									</button>
+								</>
+							)}
 						</li>
 					))}
 				</ul>
-
-				<div
-					style={{
-						minHeight: "100vh",
-						display: "flex",
-						alignItems: "center",
-						justifyContent: "center",
-						background: "#f5f5f5",
-					}}
-				>
-					<form
-						onSubmit={handleSubmit}
-						style={{
-							background: "#fff",
-							padding: "2rem",
-							borderRadius: "8px",
-							boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-							minWidth: "320px",
-							justifyContent: "center",
-						}}
-					>
-						<h2 style={{ textAlign: "center", marginBottom: "1rem" }}>
-							{editId ? "Edit Article" : "Upload New Article"}
-						</h2>
-						<div style={{ marginBottom: "1rem" }}>
-							<label>Name:</label>
-							<input
-								type='text'
-								name='name'
-								value={form.name}
-								onChange={handleChange}
-								required
-								style={{
-									width: "100%",
-									padding: "0.5rem",
-									marginTop: "0.25rem",
-								}}
-							/>
-						</div>
-						<div style={{ marginBottom: "1rem" }}>
-							<label>Slug:</label>
-							<input
-								type='text'
-								name='slug'
-								value={form.slug}
-								onChange={handleChange}
-								required
-								style={{
-									width: "100%",
-									padding: "0.5rem",
-									marginTop: "0.25rem",
-								}}
-							/>
-						</div>
-						<div style={{ marginBottom: "1rem" }}>
-							<label>Content:</label>
-							<textarea
-								name='body'
-								value={form.body}
-								onChange={handleChange}
-								required
-								rows={5}
-								style={{
-									width: "100%",
-									padding: "0.5rem",
-									marginTop: "0.25rem",
-								}}
-							/>
-						</div>
-						<button
-							type='submit'
-							style={{
-								width: "100%",
-								padding: "0.75rem",
-								background: "#1976d2",
-								color: "#fff",
-								border: "none",
-								borderRadius: "4px",
-								fontWeight: "bold",
-								cursor: "pointer",
-							}}
-						>
-							{editId ? "Update" : "Submit"}
-						</button>
-					</form>
-				</div>
 			</div>
 		</>
 	);

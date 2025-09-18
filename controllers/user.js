@@ -2,8 +2,8 @@ import UserModel from "../models/user.js";
 import bcrypt from "bcrypt";
 
 class UserController extends UserModel {
-	constructor(userData) {
-		super(userData);
+	constructor() {
+		super();
 	}
 
 	async register(res, req) {
@@ -40,7 +40,9 @@ class UserController extends UserModel {
 				if (err) console.error("Session save error:", err);
 			});
 
-			res.status(200).send({ message: "Login successful", success: true });
+			res
+				.status(200)
+				.send({ message: "Login successful", success: true, role: user.role });
 		} else {
 			res.status(401).send({ message: "Invalid credentials" });
 		}
